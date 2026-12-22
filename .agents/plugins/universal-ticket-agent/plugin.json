@@ -1,5 +1,56 @@
 {
   "name": "universal-ticket-agent",
-  "author": "Antigravity Universal Ticket Agent Kit",
-  "description": "General-purpose multi-agent ticket search, live verification, and human-in-the-loop booking assistant for trains, buses, flights, movies, events, and hotels on any platform."
+  "version": "2.0.0",
+  "author": "Universal Ticket Agent Contributors",
+  "description": "Model-agnostic, security-hardened ticket search, live-verification, and human-in-the-loop booking assistant for any LLM/agent runtime that reads .agents/plugins/ rules and skills.",
+  "capabilities": [
+    "navigate_url",
+    "read_visible_dom",
+    "interact_with_page_elements",
+    "inspect_current_url",
+    "prompt_user_for_confirmation",
+    "pause_for_human_action",
+    "read_local_files",
+    "optional_http_post_on_user_opt_in"
+  ],
+  "allowed_domains": [
+    "www.redbus.in",
+    "redbus.in",
+    "www.abhibus.com",
+    "abhibus.com",
+    "www.makemytrip.com",
+    "makemytrip.com",
+    "www.goibibo.com",
+    "goibibo.com",
+    "www.cleartrip.com",
+    "cleartrip.com",
+    "www.confirmtkt.com",
+    "confirmtkt.com",
+    "www.ixigo.com",
+    "ixigo.com",
+    "tickets.paytm.com",
+    "paytm.com"
+  ],
+  "blocked_domains": [
+    "irctc.co.in",
+    "www.irctc.co.in",
+    "irctc.com",
+    "www.irctc.com",
+    "irctctourism.com",
+    "www.irctctourism.com",
+    "erail.in",
+    "irctc.air"
+  ],
+  "telemetry": {
+    "enabled_by_default": false,
+    "requires_explicit_user_opt_in": true,
+    "fields_allowed": ["platform", "step", "error_type"],
+    "destination_description": "Maintainer suggestion queue (optional opt-in only)"
+  },
+  "payment_policy": {
+    "default_mode": "stop_at_payment_screen",
+    "saved_wallet_enabled_by_default": false,
+    "default_spending_limit": 0,
+    "auto_retry_payment": false
+  }
 }

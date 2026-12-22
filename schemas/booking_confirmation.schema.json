@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pulkit334/universal-ticket-agent/schemas/booking_confirmation.schema.json",
+  "title": "Booking Confirmation Gate Record",
+  "description": "Structured confirmation record required before proceeding to checkout on any supported platform. Does not contain PII, payment secrets, or session identifiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "journey_or_show",
+    "travellers_count",
+    "total_with_fees",
+    "currency",
+    "cancellation_terms",
+    "prompt_asked",
+    "user_response",
+    "payment_mode",
+    "spending_limit",
+    "price_changed_after_yes",
+    "proceed_allowed"
+  ],
+  "properties": {
+    "platform": {
+      "type": "string",
+      "enum": [
+        "redbus",
+        "abhibus",
+        "makemytrip",
+        "goibibo",
+        "cleartrip",
+        "confirmtkt",
+        "ixigo",
+        "paytm"
+      ]
+    },
+    "journey_or_show": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "travellers_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "base_fare_total": {
+      "type": "number",
+      "minimum": 0
+    },
+    "mandatory_fees_total": {
+      "type": "number",
+      "minimum": 0
+    },
+    "total_with_fees": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "cancellation_terms": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 400
+    },
+    "prompt_asked": {
+      "type": "string",
+      "const": "Can we book with this process?"
+    },
+    "user_response": {
+      "type": "string",
+      "enum": ["yes", "no", "pending"]
+    },
+    "payment_mode": {
+      "type": "string",
+      "enum": ["stop_at_payment_screen", "saved_wallet_opt_in"]
+    },
+    "spending_limit": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "Default is 0 (disabled until the user explicitly sets a limit)."
+    },
+    "saved_wallet_fresh_yes": {
+      "type": "boolean",
+      "default": false
+    },
+    "saved_wallet_confirmed_amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "price_changed_after_yes": {
+      "type": "boolean"
+    },
+    "proceed_allowed": {
+      "type": "boolean"
+    }
+  }
+}

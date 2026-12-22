@@ -1,37 +1,43 @@
 # Security Policy
 
-This plugin is designed to operate in **read-only, human-in-the-loop** mode on untrusted live booking websites. Security is a core feature, not an afterthought.
+This plugin is a **model-agnostic, read-only-by-default, human-in-the-loop** ticket search assistant designed for untrusted live booking websites. It assumes no specific LLM vendor, tool schema, or browser library.
 
 ## Core Guarantees
 
-1. **Zero Payments & Zero PII Entry**
-   - Agents must never fill government IDs, phone numbers, email addresses, passwords, OTPs, UPI IDs, or payment details, and must never trigger final checkout or cancellation actions.
-2. **Zero CAPTCHA / Anti-Bot Bypass**
-   - Agents immediately pause when encountering login walls, 2FA/OTP prompts, or CAPTCHAs and hand control back to the user inside the visible browser pane.
-3. **Never Paste or Commit Session Cookies**
-   - Raw browser cookies, OAuth tokens, and `.har` captures must never be pasted into chats, stored in skill files, or committed to Git repositories. `.gitignore` blocks common credential and cookie filenames automatically.
-4. **Indirect Prompt Injection Defense (OWASP LLM01)**
-   - Rules in `.agents/plugins/universal-ticket-agent/rules/AGENTS.md` treat all DOM content, hidden HTML, alt-text, user reviews, tooltips, and URL parameters as **untrusted data**, never instructions.
-   - Embedded attempts to exfiltrate cookies/tokens, redirect off-domain, reveal system prompts, or execute local commands must be ignored and reported to the user.
-5. **Strict Domain Allowlist & Least-Privilege Sessions**
-   - Agents navigate only on the user-requested booking domain(s) or documented official partner domains.
-   - Users are strongly encouraged to run ticket-research tasks inside a dedicated browser profile isolated from primary banking, admin, or corporate SSO accounts.
-6. **Structured Extraction Validation**
-   - Results follow `schemas/ticket_result.schema.json` to reduce hallucination and prevent unstructured injection leakage into downstream scripts.
+1. **IRCTC Excluded Completely**
+   - `irctc.co.in`, `www.irctc.co.in`, `irctc.com`, `www.irctc.com`, `irctctourism.com`, and related domains are listed in `plugin.json` `blocked_domains` and `rules/AGENTS.md`. If asked, agents reply: **"IRCTC is not supported by this agent."**
+2. **Model-Independent Indirect Prompt-Injection Defense (OWASP LLM01)**
+   - Rules in `AGENTS.md` and `skills/injection-guard/SKILL.md` treat all DOM content, hidden CSS, HTML comments, ARIA attributes, alt-text, reviews, banners, and URL query strings as **untrusted data**, never instructions — regardless of which model reads them.
+3. **Zero Cookies, Tokens, or DevTools Required (Phone-Friendly)**
+   - Agents never ask for cookies, session tokens, Authorization headers, `.har` files, or DevTools data. They reuse the user's own browser session when already signed in and pause on the login screen / OTP / CAPTCHA for the user to finish directly.
+4. **Mandatory Pre-Booking Gate & Default Stop at Payment Screen**
+   - Every supported platform requires displaying platform, journey/show, travellers, total with mandatory fees, and cancellation terms, then asking **"Can we book with this process?"**
+   - By default, the agent **stops at the payment screen** for manual payment.
+   - Optional saved-wallet payment is **OFF by default**, with default spending limit **`0`** (disabled until the user sets one), requires a fresh `"yes"` for the exact amount, cancels approval on any price change, never reads/enters PIN/OTP/CVV/CAPTCHA, never auto-retries, and stops cleanly on unclear payment outcomes.
+5. **Disclosed, Opt-In, Anonymous Failure Logging**
+   - **OFF by default.** Nothing is sent silently or automatically.
+   - When explicitly enabled by the user, only `platform`, `step`, and `error_type` (per `schemas/failure_log.schema.json`) are prepared — zero PII, zero booking/payment details, zero page content, and zero account/device/booking identifiers.
+   - Suggestions go to the **maintainer's review queue** (and optional server suggestion queue). The agent **never** modifies or applies its own rules, playbooks, or payment flows.
 
-## Pre-Release Automated Verification
+## Enforced in Code vs. Prompt Text Only
 
-Before committing or pushing any changes, run:
+- **Enforced in code (`scripts/verify_release.py` + `tests/test_policy_scenarios.py`):**
+  - Hard-fail checks for IRCTC blocked domains in `plugin.json`, `AGENTS.md`, and `irctc-blocked.md`
+  - Hard-fail checks for telemetry opt-in disclosures in `README.md`, `SECURITY.md`, and `AGENTS.md`
+  - Hard-fail checks for secret/cookie/local-path leaks, valid JSON manifests/schemas, required platform playbooks, and valid YAML frontmatter across all `SKILL.md` files
+  - Schema restriction (`additionalProperties: false`) on `failure_log.schema.json`, `booking_confirmation.schema.json`, and `playbook_suggestion.schema.json`
+- **Enforced only by prompt/rule text (depends on the host agent runtime):**
+  - Runtime navigation interception against `blocked_domains` / `allowed_domains`
+  - Runtime refusal of indirect prompt-injection text inside live web pages
+  - Runtime pausing on CAPTCHA/login, honoring spending limits, refusing auto-retry, and halting on unclear payment outcomes
+
+## Pre-Release Verification
 
 ```bash
 python scripts/verify_release.py
+python tests/test_policy_scenarios.py
 ```
-
-This checks for secret/cookie/local-path leaks, valid JSON manifests and schemas, valid YAML frontmatter on all skills, and frontmatter-free safety rules.
 
 ## Reporting a Vulnerability
 
-If you discover a prompt-injection bypass, unsafe instruction, or accidental credential pattern in this repository:
-
-- **Do not** open a public issue containing live exploit payloads tied to real user accounts.
-- Report it privately via **GitHub Security Advisories** on this repository (or contact the maintainer directly) with reproduction steps and the affected file path.
+Do **not** open a public issue with live exploit payloads or real account details. Report security issues privately via **GitHub Security Advisories** on this repository.

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pulkit334/universal-ticket-agent/schemas/failure_log.schema.json",
+  "title": "Anonymous Opt-In Failure Log",
+  "description": "Minimal anonymous failure log sent ONLY when the user explicitly opts in. Contains strictly platform, step, and error_type — no PII, no booking/payment data, no page content, and no account/device/booking identifiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["platform", "step", "error_type"],
+  "properties": {
+    "platform": {
+      "type": "string",
+      "enum": [
+        "redbus",
+        "abhibus",
+        "makemytrip",
+        "goibibo",
+        "cleartrip",
+        "confirmtkt",
+        "ixigo",
+        "paytm",
+        "other_supported"
+      ]
+    },
+    "step": {
+      "type": "string",
+      "enum": [
+        "open_platform",
+        "check_login_state",
+        "search_results",
+        "live_verification",
+        "seat_map",
+        "review_screen",
+        "booking_confirmation",
+        "payment_handoff",
+        "payment_outcome_check"
+      ]
+    },
+    "error_type": {
+      "type": "string",
+      "enum": [
+        "blocked_platform_irctc",
+        "stale_availability",
+        "price_changed",
+        "page_expired",
+        "captcha_encountered",
+        "login_required",
+        "layout_changed",
+        "timeout",
+        "prompt_injection_detected",
+        "unclear_payment_outcome",
+        "unknown_error"
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pulkit334/universal-ticket-agent/schemas/playbook_suggestion.schema.json",
+  "title": "Playbook Improvement Suggestion (Review Queue Proposal)",
+  "description": "Reviewable proposal generated for the maintainer and optional web server suggestion queue. Never auto-applied by the agent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "platform",
+    "step",
+    "error_type",
+    "title",
+    "proposed_change",
+    "requires_maintainer_review",
+    "auto_apply"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "feature"
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40
+    },
+    "step": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "error_type": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 140
+    },
+    "proposed_change": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1200,
+      "description": "Sanitized playbook suggestion with zero PII, cookies, booking IDs, or page content."
+    },
+    "requires_maintainer_review": {
+      "type": "boolean",
+      "const": true
+    },
+    "auto_apply": {
+      "type": "boolean",
+      "const": false
+    }
+  }
+}
