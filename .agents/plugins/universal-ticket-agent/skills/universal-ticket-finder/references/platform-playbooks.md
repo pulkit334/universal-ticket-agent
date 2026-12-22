@@ -67,3 +67,43 @@ Copy this 6-field block below for any regional or specialty booking site:
 - **Live Verification Step:** Which preview page or seat-map button exposes real-time price & seat count?
 - **Common Teaser Traps:** (e.g., hidden booking fees, Ladies-only tiers, pre-checked insurance, dynamic surge)
 ```
+
+---
+
+## 7. Per-Platform Checkout Handoff Procedures (Separate by Platform)
+
+On **every platform**, the agent must **ask the user first** before opening the review/checkout flow:
+> *"Can I follow the `<Platform>` process up to the review/payment screen for this option? You will confirm saved details, solve any OTP/CAPTCHA, and complete payment yourself."*
+
+| Platform | Step 1: Search & Verify | Step 2: Login / Saved-Details Gate | Step 3: Where Agent Stops (Human Finishes) |
+|---|---|---|---|
+| **Goibibo Trains** | Verify live `/trains/review/d/` (`AVL >= N`, class, boarding station, base fare). | Pause if login needed so user signs in on-screen (reusing saved passengers & goCash/wallet). | Stop at the **review / traveler-selection screen** — user unchecks Free Cancellation, selects saved travelers, and clicks Pay. |
+| **IRCTC** | Cross-check train/class availability first on guest-friendly aggregators. | Pause immediately on IRCTC **login + CAPTCHA** inside the visible browser tab. | Stop on the **train/fare or passenger review screen** — user enters/picks saved master list, solves CAPTCHA, and pays from IRCTC eWallet/UPI. |
+| **Goibibo Bus / RedBus / AbhiBus** | Open live **Select Seats** map; verify `N` eligible General vs Ladies-only seats and drop point. | Ask user to confirm pickup/drop stop and sign in on-screen if wallet/saved info is used. | Stop on the **boarding/passenger review screen** — user confirms seat numbers, saved details, and pays manually. |
+| **Flights (MMT / Goibibo / Cleartrip / Carrier)** | Open live fare-family screen; compare cabin vs checked bag and total with fees. | Ask user before proceeding; pause for login if applying member coupons or wallet. | Stop at the **itinerary review / pre-payment screen** — user confirms name/ID, skips add-ons, and pays manually. |
+| **BookMyShow / Ticketmaster / Events** | Open live seat map; confirm `N` contiguous seats and all-in price with convenience fees. | Ask user to confirm exact row/seats and complete on-screen login if required. | Stop at the **order summary / payment-ready screen** — timer starts, user completes final payment manually. |
+| **Booking.com / Agoda / Hotels / Airbnb** | Verify all-in stay price (taxes/cleaning/resort fees) and free-cancellation cutoff. | Ask user before continuing; pause for account login if applying loyalty/wallet credits. | Stop at the **booking review / pre-payment screen** — user verifies guest details, dates, and completes payment manually. |
+| **Any Other Platform** | Follow the 6-field custom template above. | Ask user: *"Can we proceed with `<Platform>`'s booking process up to the payment screen?"* | Always stop before entering PII/OTPs or clicking any final **Pay / Confirm** button. |
+
+---
+
+## 8. Self-Improving Playbook & Auto-Suggest to `coder_raw` Server
+
+Whenever an agent run finishes on a new or changed platform, it should check for updates to share back — **strictly after asking the user**:
+
+1. **Local suggestion:** Propose the exact updated row/note for `references/platform-playbooks.md`.
+2. **Optional server suggestion (admin review queue):** With the user's approval, send a sanitized feature suggestion (zero PII, zero cookies, zero secrets) to:
+   - **Endpoint:** `POST https://coder-raw.grabworker-keepalive.workers.dev/api/submissions`
+   - **Web form:** https://coder-raw.grabworker-keepalive.workers.dev/submit *(choose **Feature request**)*
+   - **JSON payload example:**
+     ```json
+     {
+       "type": "feature",
+       "title": "Playbook update: <Platform Name> checkout flow",
+       "category": "Travel Playbooks",
+       "author_name": "Community Contributor",
+       "summary": "Observed live URL pattern, teaser trap, and checkout handoff note.",
+       "content_md": "### <Platform Name>\n- Allowlist Domain: ...\n- Live Verification Step: ...\n- Checkout Handoff Note: ...\n- Common Teaser Traps: ..."
+     }
+     ```
+   All suggestions enter the `coder_raw` admin approval queue (`/admin/submissions`) before publishing — nothing is auto-published without review.
