@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pulkit334/universal-ticket-agent/schemas/ticket_result.schema.json",
+  "title": "Verified Ticket Result",
+  "description": "Strict structured extraction schema (inspired by Stagehand typed extract) for live-verified ticket and travel search results across trains, flights, buses, hotels, ferries, movies, and events.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "category",
+    "route",
+    "departure_iso",
+    "arrival_iso",
+    "operator",
+    "class_or_tier",
+    "fare_per_pax",
+    "total_fare",
+    "currency",
+    "availability_status",
+    "is_split_route",
+    "legs",
+    "booking_url",
+    "verified_at_iso"
+  ],
+  "properties": {
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Booking platform or website name (e.g., Goibibo, IRCTC, RedBus, Google Flights, BookMyShow)."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["train", "bus", "flight", "ferry", "hotel", "movie", "event"]
+    },
+    "route": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 140,
+      "description": "Human-readable origin -> destination or venue name (e.g., NDLS -> BSB or ANVT -> PRYJ -> DDU)."
+    },
+    "departure_iso": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Scheduled departure or start timestamp in ISO 8601 format."
+    },
+    "arrival_iso": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Scheduled arrival or end timestamp in ISO 8601 format."
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Train number/name, airline + flight code, bus operator, hotel name, or cinema/venue."
+    },
+    "class_or_tier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Travel class or seat tier (e.g., 3A, 3E, SL, Economy, AC Sleeper, Balcony)."
+    },
+    "pax_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 1
+    },
+    "fare_per_pax": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Verified base fare per passenger/ticket before optional add-ons."
+    },
+    "taxes_and_fees_total": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "Mandatory taxes, GST, convenience fees, or resort fees for the full group (excluding optional insurance)."
+    },
+    "total_fare": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total verified base fare for all passengers/tickets combined."
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code (e.g., INR, USD, EUR, GBP)."
+    },
+    "availability_status": {
+      "type": "string",
+      "enum": [
+        "CONFIRMED",
+        "RAC",
+        "WAITLIST_GNWL",
+        "WAITLIST_PQWL",
+        "WAITLIST_RLWL",
+        "WAITLIST_OTHER",
+        "SOLD_OUT",
+        "REGRET",
+        "UNKNOWN"
+      ]
+    },
+    "available_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Live confirmed seat/berth/room count observed on the selection page or seat map."
+    },
+    "waitlist_position": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Optional waitlist label when availability_status starts with WAITLIST or RAC (e.g., GNWL 14)."
+    },
+    "is_split_route": {
+      "type": "boolean",
+      "description": "True when the itinerary combines two or more separate tickets/legs (same-vehicle split or hub transfer)."
+    },
+    "legs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "leg_index",
+          "origin",
+          "destination",
+          "operator",
+          "class_or_tier",
+          "fare_per_pax",
+          "availability_status"
+        ],
+        "properties": {
+          "leg_index": { "type": "integer", "minimum": 1 },
+          "origin": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "destination": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "operator": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "departure_iso": { "type": "string", "format": "date-time" },
+          "arrival_iso": { "type": "string", "format": "date-time" },
+          "class_or_tier": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "fare_per_pax": { "type": "number", "minimum": 0 },
+          "availability_status": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED",
+              "RAC",
+              "WAITLIST_GNWL",
+              "WAITLIST_PQWL",
+              "WAITLIST_RLWL",
+              "WAITLIST_OTHER",
+              "SOLD_OUT",
+              "REGRET",
+              "UNKNOWN"
+            ]
+          },
+          "available_count": { "type": "integer", "minimum": 0 },
+          "halt_or_transfer_minutes": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Minutes between this leg's arrival and the next leg's departure."
+          },
+          "same_vehicle": {
+            "type": "boolean",
+            "description": "True when the passenger remains on the same physical train/bus/aircraft across this split."
+          },
+          "leg_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 240 },
+      "description": "Location, last-mile, tight-halt, ladies-only seat, baggage, or non-refundable warnings."
+    },
+    "booking_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Clean HTTPS booking URL containing no cookies, tokens, or PII query parameters."
+    },
+    "verified_at_iso": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when live inventory was verified in the browser."
+    }
+  }
+}

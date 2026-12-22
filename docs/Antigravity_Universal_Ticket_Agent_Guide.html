@@ -1,0 +1,855 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<title>Google Antigravity — Universal Ticket Agent Setup Guide</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 13mm 17mm 13mm;
+  @top-left {
+    content: "Google Antigravity — Universal Ticket Agent Setup Guide";
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.8pt;
+    color: #64748B;
+    border-bottom: 0.6pt solid #CBD5E1;
+    padding-bottom: 3pt;
+    width: 100%;
+  }
+  @bottom-left {
+    content: "Non-Tech & Developer Edition  ·  Trains, Buses, Flights, Movies, Events & Hotels";
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #64748B;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.8pt;
+    font-weight: 600;
+    color: #334155;
+  }
+}
+@page :first {
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  font-size: 9.4pt;
+  line-height: 1.48;
+  color: #1E293B;
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF;
+}
+/* Cover Page */
+.cover {
+  min-height: 297mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+  page-break-after: always;
+  break-after: page;
+}
+.cover-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 62%, #2563EB 100%);
+  color: #FFFFFF;
+  padding: 36mm 18mm 22mm 18mm;
+  border-bottom: 5mm solid #38BDF8;
+}
+.cover-kicker {
+  font-size: 9pt;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #93C5FD;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.cover-title {
+  font-size: 26pt;
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0 0 14px 0;
+  color: #FFFFFF;
+}
+.cover-sub {
+  font-size: 12.2pt;
+  line-height: 1.45;
+  color: #E2E8F0;
+  margin: 0 0 18px 0;
+  max-width: 92%;
+}
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.badge {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #F8FAFC;
+  font-size: 8.2pt;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.cover-body {
+  padding: 12mm 18mm 10mm 18mm;
+  flex: 1;
+}
+.cover-body h2 {
+  margin-top: 0;
+  font-size: 12.5pt;
+  color: #0F172A;
+  border-bottom: 2px solid #2563EB;
+  padding-bottom: 4px;
+}
+.cover-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.hi-card {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-top: 3px solid #1D4ED8;
+  border-radius: 6px;
+  padding: 10px 11px;
+}
+.hi-card strong { display: block; color: #0F172A; font-size: 9.2pt; margin-bottom: 3px; }
+.hi-card span { color: #475569; font-size: 8.3pt; line-height: 1.38; }
+.cover-foot {
+  padding: 8mm 18mm 12mm 18mm;
+  border-top: 1px solid #E2E8F0;
+  font-size: 8.2pt;
+  color: #64748B;
+  display: flex;
+  justify-content: space-between;
+}
+/* Chapters */
+.chapter {
+  margin-top: 8px;
+}
+.chapter-break {
+  page-break-before: always;
+  break-before: page;
+}
+.ch-label {
+  font-size: 8pt;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #2563EB;
+  font-weight: 800;
+  margin: 0 0 2px 0;
+}
+h1.ch-title {
+  font-size: 16.5pt;
+  color: #0F172A;
+  margin: 0 0 10px 0;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #0F172A;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h2 {
+  font-size: 11.6pt;
+  color: #1D4ED8;
+  margin: 14px 0 6px 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 9.8pt;
+  color: #0F172A;
+  margin: 10px 0 4px 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+p { margin: 0 0 7px 0; }
+ul, ol { margin: 4px 0 8px 0; padding-left: 20px; }
+li { margin-bottom: 3px; }
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 7px 0 11px 0;
+  font-size: 8.3pt;
+  line-height: 1.38;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th {
+  background: #1E3A8A;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 7px;
+  border: 0.6pt solid #1E3A8A;
+}
+td {
+  padding: 5.2px 7px;
+  border: 0.6pt solid #CBD5E1;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+tbody tr:nth-child(even) td { background: #F8FAFC; }
+/* Callouts */
+.callout {
+  border-radius: 6px;
+  padding: 8px 11px;
+  margin: 8px 0 10px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 8.6pt;
+  line-height: 1.42;
+}
+.callout-title {
+  font-weight: 800;
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+.callout-tip { background: #EFF6FF; border-left: 4px solid #2563EB; border-top: 0.5pt solid #BFDBFE; border-right: 0.5pt solid #BFDBFE; border-bottom: 0.5pt solid #BFDBFE; }
+.callout-tip .callout-title { color: #1E3A8A; }
+.callout-important { background: #FFFBEB; border-left: 4px solid #D97706; border-top: 0.5pt solid #FDE68A; border-right: 0.5pt solid #FDE68A; border-bottom: 0.5pt solid #FDE68A; }
+.callout-important .callout-title { color: #92400E; }
+.callout-warning { background: #FEF2F2; border-left: 4px solid #DC2626; border-top: 0.5pt solid #FECACA; border-right: 0.5pt solid #FECACA; border-bottom: 0.5pt solid #FECACA; }
+.callout-warning .callout-title { color: #991B1B; }
+/* Code blocks */
+.code-wrap {
+  margin: 5px 0 8px 0;
+  border: 0.7pt solid #CBD5E1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #F8FAFC;
+}
+.code-wrap-short {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.code-lang {
+  background: #E2E8F0;
+  color: #334155;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-bottom: 0.6pt solid #CBD5E1;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+pre {
+  margin: 0;
+  padding: 6px 9px;
+  font-family: Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 7.35pt;
+  line-height: 1.35;
+  color: #0F172A;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.diagram-box {
+  margin: 8px 0 12px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.diagram-cap {
+  text-align: center;
+  font-size: 7.9pt;
+  color: #64748B;
+  margin-top: 4px;
+  font-style: italic;
+}
+</style></head><body>
+<section class='cover'>
+<div class='cover-hero'>
+<div class='cover-kicker'>Google Antigravity  ·  Complete Audience Playbook</div>
+<h1 class='cover-title'>The Complete Guide to Building an AI Ticket Booking &amp; Travel Search Agent in Google Antigravity</h1>
+<p class='cover-sub'>Non-Tech &amp; Developer Edition — Trains, Buses, Flights, Movies, Events &amp; Hotels on Any Platform</p>
+<div class='badge-row'><span class='badge'>Non-Tech Friendly</span><span class='badge'>Developer &amp; CLI Ready</span><span class='badge'>Any Platform Worldwide</span><span class='badge'>On-Screen Login Safe</span><span class='badge'>Full Plugin Code Included</span></div></div>
+<div class='cover-body'>
+<h2>Which Chapter Should I Read?</h2>
+<table><thead><tr><th>If You Are...</th><th>Start Here</th><th>Time Needed</th></tr></thead><tbody><tr><td>Non-technical user (no coding, no terminal)</td><td>Chapter 2 (Track A: Non-Tech Setup) + Chapter 8 (Prompts)</td><td>~5 minutes</td></tr><tr><td>Developer / power user (IDE, CLI, custom tools)</td><td>Chapter 3 (Track B: Tech Setup) + Chapter 7 (Full Source Files)</td><td>~10 minutes</td></tr><tr><td>Confused about logins, OTPs, CAPTCHAs, or cookies</td><td>Chapter 4 (Login, Sessions &amp; Cookies Explained Clearly)</td><td>~3 minutes</td></tr><tr><td>Adding your own country's or city's booking website</td><td>Chapter 5 (25+ Platforms + 2-Minute Custom Platform Template)</td><td>~2 minutes</td></tr><tr><td>Trying to decode RAC / GNWL / PQWL / teaser prices</td><td>Chapter 6 (Live Verification, Waitlist Odds &amp; Hidden Traps)</td><td>~4 minutes</td></tr><tr><td>Sharing ONLY this PDF/DOCX (no zip folder attached)</td><td>Chapter 7 (Every Plugin &amp; Skill File Embedded Verbatim)</td><td>~5 minutes</td></tr></tbody></table>
+<div class='cover-highlights'><div class='hi-card'><strong>3–4× Faster Discovery</strong><span>Fan out disjoint browser shards simultaneously — direct, split-seat, hub transfers, and alternate modes.</span></div><div class='hi-card'><strong>100% Live Verified</strong><span>Eliminates stale cached badges, Leg-2 AVL 1 split traps, and bus teaser-price / Ladies-only surprises.</span></div><div class='hi-card'><strong>Zero-Leak Safety</strong><span>Read-only by default, on-screen login handoff, zero raw cookies in chat, human-approved checkout.</span></div></div></div>
+<div class='cover-foot'><span>Edition 1.0  |  December 2026  |  Windows, macOS &amp; Linux  |  App, IDE &amp; CLI (agy)</span><span>Self-Contained Edition (No External Dependencies)</span></div>
+</section>
+<section class='chapter'>
+<p class='ch-label'>Chapter 1 of 9</p>
+<h1 class='ch-title'>Why Build a Parallel AI Ticket Agent &amp; How It Works</h1>
+<p>Booking peak-season trains, buses, flights, concerts, or hotels manually is slow and full of hidden traps. You open 12 tabs, trust a green "Available" badge, fill half a form, and discover the seat vanished hours ago — or costs twice as much once the teaser tier sells out.</p>
+<p>With Google Antigravity, you can turn a single chat prompt into a coordinated team of 3–4 browser agents governed by permanent safety rules and reusable skills. Instead of guessing, every agent checks live review pages and real seat maps in parallel, then merges the cheapest genuinely bookable options into one honest table.</p>
+<h2>1.1 The 4 Common Booking-Site Traps This Agent Catches</h2>
+<table><thead><tr><th>Booking Trap</th><th>What Sites Display</th><th>What Actually Happens Live</th><th>How the Agent Protects You</th></tr></thead><tbody><tr><td>Stale cached availability</td><td>AVL 14 or AVL 44 (updated hours or weeks ago)</td><td>Waitlisted (GNWL 30) or RAC 42 when you try to book</td><td>Always opens the live review/checkout preview page (read-only) before reporting</td></tr><tr><td>Split-seat Leg-2 bottleneck</td><td>Confirmed Option! ₹565 or ₹770 cheap fare</td><td>Leg 1 has 10+ seats, but Leg 2 only has AVL 1 (useless for 3 people)</td><td>Independently verifies live AVL &gt;= N on EVERY leg and flags tight halts (&lt;= 5 min)</td></tr><tr><td>Bus / event teaser-price trap</td><td>AC bus ₹696 or ₹876 · 35 seats left</td><td>Cheap seats are Ladies-only or sold out; General seats start at ₹1,196–₹1,486</td><td>Opens the live seat map, counts General vs Ladies seats at the teaser tier, and calculates true group total</td></tr><tr><td>Hidden cheaper alternatives</td><td>All direct trains show Waitlisted (WL 25–120)</td><td>Same-train split tickets, nearby hubs, or 4.5★+ AC buses have confirmed seats under ₹700–₹1,000</td><td>Fans out 4 disjoint shards simultaneously so cheaper routes are never missed</td></tr></tbody></table>
+<h2>1.2 Architecture Overview</h2>
+<div class='diagram-box'>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="100%" style="max-width:860px;height:auto;display:block;margin:12px auto;font-family:Segoe UI,Arial,sans-serif;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="390" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- User Prompt -->
+  <rect x="25" y="34" width="210" height="58" rx="8" fill="#0F172A"/>
+  <text x="130" y="59" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">1. User Prompt</text>
+  <text x="130" y="77" text-anchor="middle" fill="#CBD5E1" font-size="10.2">Route/Venue · Date · Pax N · Budget</text>
+
+  <!-- Coordinator -->
+  <rect x="295" y="28" width="270" height="70" rx="8" fill="#1D4ED8"/>
+  <text x="430" y="55" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Coordinator Agent (Antigravity)</text>
+  <text x="430" y="74" text-anchor="middle" fill="#DBEAFE" font-size="10.2">Splits work · Enforces safety · Syncs table</text>
+
+  <!-- Rules & Skills Side Boxes -->
+  <rect x="615" y="18" width="220" height="40" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="725" y="35" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="700">Always-On Rule: AGENTS.md</text>
+  <text x="725" y="49" text-anchor="middle" fill="#334155" font-size="9.2">Read-only · No cookies · Live-verify</text>
+
+  <rect x="615" y="66" width="220" height="40" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="725" y="83" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="700">2 Reusable Skills (SKILL.md)</text>
+  <text x="725" y="97" text-anchor="middle" fill="#334155" font-size="9.2">ticket-finder + parallel-orchestrator</text>
+
+  <line x1="235" y1="63" x2="293" y2="63" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="615" y1="38" x2="567" y2="52" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrBlue)"/>
+  <line x1="615" y1="86" x2="567" y2="74" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrBlue)"/>
+
+  <!-- 4 Parallel Shards -->
+  <rect x="30" y="132" width="185" height="58" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="122" y="156" text-anchor="middle" fill="#0F172A" font-size="11.2" font-weight="700">Shard 1 · Direct</text>
+  <text x="122" y="173" text-anchor="middle" fill="#475569" font-size="9.6">Direct routes &amp; longer quotas</text>
+
+  <rect x="235" y="132" width="185" height="58" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="327" y="156" text-anchor="middle" fill="#0F172A" font-size="11.2" font-weight="700">Shard 2 · Split / Mixed</text>
+  <text x="327" y="173" text-anchor="middle" fill="#475569" font-size="9.6">Same-train splits, SL+3E/3A</text>
+
+  <rect x="440" y="132" width="185" height="58" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="532" y="156" text-anchor="middle" fill="#0F172A" font-size="11.2" font-weight="700">Shard 3 · Nearby Hubs</text>
+  <text x="532" y="173" text-anchor="middle" fill="#475569" font-size="9.6">2-leg hubs / alt showtimes</text>
+
+  <rect x="645" y="132" width="185" height="58" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="737" y="156" text-anchor="middle" fill="#0F172A" font-size="11.2" font-weight="700">Shard 4 · Alt Mode</text>
+  <text x="737" y="173" text-anchor="middle" fill="#475569" font-size="9.6">AC buses / 2nd platform</text>
+
+  <!-- Arrows from Coordinator to Shards -->
+  <path d="M 380 98 L 122 130" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 410 98 L 327 130" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 450 98 L 532 130" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 480 98 L 737 130" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Auth Gate + On-Screen Login -->
+  <rect x="30" y="220" width="235" height="62" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="147" y="244" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">Login / OTP / CAPTCHA Gate?</text>
+  <text x="147" y="261" text-anchor="middle" fill="#78350F" font-size="9.5">Pause &amp; ask user to sign in ON-SCREEN</text>
+  <text x="147" y="274" text-anchor="middle" fill="#78350F" font-size="9.2">Resume in the EXACT SAME open tab</text>
+
+  <!-- Live Verification -->
+  <rect x="310" y="220" width="520" height="62" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="570" y="244" text-anchor="middle" fill="#1E3A8A" font-size="11.8" font-weight="700">2. Mandatory Live Verification (Never Trust Cached Cards)</text>
+  <text x="570" y="261" text-anchor="middle" fill="#334155" font-size="9.8">Trains: Live review page (AVL &gt;= N on EVERY leg)  ·  Buses/Movies: Live seat map (General vs Ladies)</text>
+  <text x="570" y="275" text-anchor="middle" fill="#475569" font-size="9.4">Flights/Hotels: All-in price, baggage, taxes &amp; free-cancel cutoff  ·  Zero PII entered</text>
+
+  <line x1="122" y1="190" x2="122" y2="218" stroke="#B45309" stroke-width="1.4" marker-end="url(#arrAmber)"/>
+  <line x1="265" y1="251" x2="308" y2="251" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+  <line x1="327" y1="190" x2="380" y2="218" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="532" y1="190" x2="555" y2="218" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="737" y1="190" x2="720" y2="218" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Output Table -->
+  <rect x="40" y="312" width="380" height="58" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="230" y="336" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="700">3. Synced Comparison &amp; Trap Report</text>
+  <text x="230" y="354" text-anchor="middle" fill="#064E3B" font-size="9.8">Confirmed (AVL &gt;= N) · RAC / WL odds · Ruled-out traps · Direct URLs</text>
+
+  <!-- Human Checkout -->
+  <rect x="465" y="312" width="355" height="58" rx="8" fill="#0F172A"/>
+  <text x="642" y="336" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">4. Human-in-the-Loop Checkout</text>
+  <text x="642" y="354" text-anchor="middle" fill="#CBD5E1" font-size="9.8">User unchecks upsells, enters PII &amp; approves payment manually</text>
+
+  <path d="M 480 282 L 260 310" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="420" y1="341" x2="463" y2="341" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>
+<div class='diagram-cap'>Figure 1 — Parallel 4-shard ticket search architecture with on-screen login continuity and mandatory live verification.</div></div>
+<h2>1.3 Plain-English Glossary (For Non-Tech Readers)</h2>
+<table><thead><tr><th>Term</th><th>Simple Meaning (Travel Assistant Analogy)</th></tr></thead><tbody><tr><td>Google Antigravity</td><td>The desktop app / editor / CLI where you chat with your AI assistant and watch its built-in browser window live.</td></tr><tr><td>Browser Agent (Subagent)</td><td>A helper tab that navigates websites, applies filters, clicks into review pages, and opens seat maps while you watch.</td></tr><tr><td>Parallel Shards (3–4 agents)</td><td>Splitting one big search into 3–4 separate jobs at the same time (Direct, Split/Budget, Nearby Hubs, Alternate Mode/Site) so it finishes 3–4× faster.</td></tr><tr><td>Plugin (universal-ticket-agent)</td><td>One shareable folder that bundles your Safety Rules and Step-by-Step Skills together so you can turn the whole setup on/off in one click.</td></tr><tr><td>Rule (AGENTS.md)</td><td>Permanent house rules loaded every time (never enter card details, never click Pay, never trust stale listing badges).</td></tr><tr><td>Skill (SKILL.md)</td><td>A reusable playbook loaded only when relevant (teaches how to compare trains, buses, flights, movies, and hotels properly).</td></tr><tr><td>Browser Allowlist</td><td>A safety list in Antigravity Settings naming which booking domains the agent is permitted to visit.</td></tr><tr><td>On-Screen Login</td><td>Signing in yourself inside Antigravity's visible browser pane (just like Chrome) — no sharing passwords or cookies in chat.</td></tr></tbody></table>
+</section>
+<div style='height:10px'></div>
+<section class='chapter'>
+<p class='ch-label'>Chapter 2 of 9</p>
+<h1 class='ch-title'>Track A: Non-Tech Setup (Zero Coding, 5 Minutes)</h1>
+<div class='callout callout-tip'><div class='callout-title'>Zero Terminal Required</div><div>If you have never opened PowerShell, Terminal, or Git in your life, follow this chapter step by step. You only need mouse clicks and copy-paste.</div></div>
+<h2>2.1 Install &amp; Open Antigravity Desktop App (Antigravity 2.0)</h2>
+<ol><li>Download and install Antigravity 2.0 (Desktop App) for Windows or macOS.</li><li>Launch the app and sign in with your Google account.</li><li>Notice the left sidebar: New Conversation, Projects, Scheduled Tasks, Skills &amp; Customizations, and Settings.</li></ol>
+<h2>2.2 Allow Your Trusted Booking Websites</h2>
+<ol><li>Click Settings in the left sidebar of Antigravity.</li><li>Open Browser Allowlist and add only the booking websites you actually use (see list below).</li><li>Set Internet Access Policy to allow (or ask if you want Antigravity to prompt you the first time it visits a domain).</li><li>Leave Tool Execution Policy on request-review or proceed-in-sandbox for safe defaults.</li></ol>
+<ul><li>India Trains &amp; Buses: www.goibibo.com, www.irctc.co.in, www.ixigo.com, www.confirmtkt.com, www.makemytrip.com, www.redbus.in, www.abhibus.com</li><li>Global Trains &amp; Buses: www.thetrainline.com, www.omio.com, www.eurostar.com, int.bahn.de, www.amtrak.com, www.flixbus.com, 12go.asia</li><li>Flights &amp; Hotels: www.google.com, www.skyscanner.net, www.kayak.com, www.booking.com, www.agoda.com, www.airbnb.com</li><li>Movies &amp; Live Events: in.bookmyshow.com, www.district.in, www.ticketmaster.com, www.fandango.com</li></ul>
+<h2>2.3 Turn On the Universal Ticket Agent Plugin (Pick One Option)</h2>
+<h3>Option 1 — Easiest (Open Folder as a Project)</h3>
+<ol><li>Save or unzip the antigravity-universal-ticket-agent starter kit folder into your Documents folder.</li><li>In Antigravity, click Projects → Open Folder and select antigravity-universal-ticket-agent.</li><li>Done! Antigravity automatically discovers .agents/plugins/universal-ticket-agent/ inside that folder.</li></ol>
+<h3>Option 2 — Use It in Every Chat (Drag &amp; Drop Global Install)</h3>
+<ol><li>Locate the folder named universal-ticket-agent inside .agents/plugins/.</li><li>On Windows: press Win + R, type %USERPROFILE%\.gemini\config\plugins, and press Enter. (If plugins does not exist yet, open %USERPROFILE%\.gemini\config and create a new folder named plugins.) Paste universal-ticket-agent inside.</li><li>On macOS: open Finder, press Cmd + Shift + G, type ~/.gemini/config/plugins, and press Enter (create plugins if missing). Paste universal-ticket-agent inside.</li><li>Click Skills &amp; Customizations in Antigravity's left sidebar and confirm universal-ticket-agent shows as Enabled.</li></ol>
+<div class='callout callout-important'><div class='callout-title'>Have ONLY this PDF or Word file?</div><div>Skip searching for a zip folder! Go to Chapter 7, where every plugin file is printed in full so you can recreate the exact 5 files in under 3 minutes.</div></div>
+<h2>2.4 Run Your First Search &amp; Watch Live</h2>
+<ol><li>Click New Conversation and paste Prompt #1 or #2 from Chapter 8 (replace the &lt;BLANKS&gt; with your city, date, group size, and budget).</li><li>Watch the Browser / Subagents pane open 3–4 tabs simultaneously as each helper checks a separate shard.</li><li>If any website asks to log in, send an OTP, or solve a CAPTCHA, complete it right inside that visible browser tab and reply "I'm logged in, continue".</li><li>Review the final synced table, click the winning open tab, uncheck optional upsells (like Free Cancellation if you don't want it), enter passenger names, and pay manually.</li></ol>
+</section>
+<div style='height:10px'></div>
+<section class='chapter'>
+<p class='ch-label'>Chapter 3 of 9</p>
+<h1 class='ch-title'>Track B: Tech &amp; Developer Setup (App, IDE &amp; CLI)</h1>
+<p>Developers can deploy the exact same native Antigravity plugin across Antigravity 2.0 (Desktop App), Antigravity IDE (VS Code-based), and Antigravity CLI (agy) on Windows, macOS, and Linux — and version-control it in Git for teams or audiences.</p>
+<h2>3.1 Surface Comparison</h2>
+<table><thead><tr><th>Surface</th><th>Best Use Case</th><th>Config / Discovery Path</th></tr></thead><tbody><tr><td>Antigravity 2.0 (Desktop App)</td><td>Best visual experience for parallel browser panes, Subagents view, and Artifacts</td><td>Auto-discovers &lt;project&gt;/.agents/ and ~/.gemini/config/</td></tr><tr><td>Antigravity IDE</td><td>Authoring &amp; testing custom skills, rules, platform playbooks, and hooks beside code</td><td>Auto-discovers &lt;project-root&gt;/.agents/ and ~/.gemini/config/</td></tr><tr><td>Antigravity CLI (agy)</td><td>Lightweight terminal interface &amp; repeatable runs inside project folders</td><td>Settings live at ~/.gemini/antigravity-cli/settings.json</td></tr></tbody></table>
+<h2>3.2 Customization Discovery &amp; Priority Order</h2>
+<p>When multiple customizations share a name, Antigravity resolves conflicts from highest priority to lowest:</p>
+<table><thead><tr><th>Priority</th><th>Location</th><th>Scope</th></tr></thead><tbody><tr><td>1 (Highest)</td><td>&lt;project-root&gt;/.agents/ (also .agent/, _agents/, _agent/)</td><td>Workspace-scoped; share via Git with your team</td></tr><tr><td>2</td><td>Declared skills.json / plugins.json in workspace</td><td>Explicitly registered shared paths</td></tr><tr><td>3</td><td>~/.gemini/config/</td><td>Global machine-local (all chats &amp; projects)</td></tr><tr><td>4</td><td>Built-in customizations</td><td>Bundled defaults mounted by name</td></tr><tr><td>5 (Lowest)</td><td>Global declared JSON configs</td><td>Machine-wide explicit references</td></tr></tbody></table>
+<h2>3.3 Native Plugin Directory Anatomy</h2>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>universal-ticket-agent/
+├── plugin.json                                     # Required: plugin manifest
+├── hooks.json                                      # Optional: lifecycle hooks (MUST sit at plugin root!)
+├── mcp_config.json                                 # Optional: MCP servers (official APIs/tools)
+├── rules/
+│   └── AGENTS.md                                   # Always-on rule (NO YAML frontmatter; max 24 KB)
+└── skills/
+    ├── universal-ticket-finder/
+    │   ├── SKILL.md                                # Required YAML frontmatter: name + description
+    │   └── references/
+    │       └── platform-playbooks.md               # Progressive disclosure (loaded only on demand)
+    └── parallel-agent-orchestrator/
+        └── SKILL.md                                # 3–4 shard fan-out &amp; session continuity rules</pre></div>
+<div class='callout callout-important'><div class='callout-title'>Spec Rules That Prevent Silent Failures</div><div>• Standalone rules/AGENTS.md must NOT contain YAML frontmatter (---) and is capped at 24,000 bytes.<br>• Every SKILL.md MUST start with YAML frontmatter containing lowercase hyphenated name and a clear third-person description (used for progressive disclosure).<br>• Native plugins load hooks.json ONLY from the plugin root (not hooks/hooks.json).</div></div>
+<h2>3.4 One-Command Global Install</h2>
+<h3>Windows (PowerShell)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>powershell</div><pre>New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\plugins" | Out-Null
+Copy-Item -Recurse -Force `
+  ".\.agents\plugins\universal-ticket-agent" `
+  "$env:USERPROFILE\.gemini\config\plugins\universal-ticket-agent"</pre></div>
+<h3>macOS / Linux (Bash / Zsh)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>bash</div><pre>mkdir -p "$HOME/.gemini/config/plugins"
+cp -R "./.agents/plugins/universal-ticket-agent" "$HOME/.gemini/config/plugins/universal-ticket-agent"</pre></div>
+<p>To install just a standalone skill instead of the full plugin, copy skills/universal-ticket-finder/ (and optionally parallel-agent-orchestrator/) into ~/.gemini/config/skills/ (or %USERPROFILE%\.gemini\config\skills\ on Windows).</p>
+<h3>Enable or Disable in config.json</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>json</div><pre>{
+  "plugins": {
+    "universal-ticket-agent": {
+      "enabled": true
+    }
+  }
+}</pre></div>
+<h2>3.5 Extending with Lifecycle Hooks &amp; Official MCP Servers</h2>
+<p>Developers can add a PreToolUse safety gate in hooks.json at the plugin root (receives camelCase JSON on stdin and returns allow | ask | force_ask | deny on stdout):</p>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>json</div><pre>{
+  "confirm-shell-commands": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/guard.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}</pre></div>
+<p>You can also connect sanctioned APIs — such as Google Calendar to save trip dates, Google Sheets to track fares, or notification webhooks — via mcp_config.json using local environment variables (never hardcoded keys):</p>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>json</div><pre>{
+  "mcpServers": {
+    "trip-calendar": {
+      "command": "npx",
+      "args": ["-y", "@example/calendar-mcp-server"],
+      "env": {
+        "API_TOKEN": "${MY_LOCAL_API_TOKEN}"
+      }
+    }
+  }
+}</pre></div>
+<p>Tip for CLI users: launch agy inside the repository root to auto-load .agents/plugins/universal-ticket-agent/. Run agy --help or type /help inside the TUI to inspect available flags and slash commands.</p>
+</section>
+<section class='chapter chapter-break'>
+<p class='ch-label'>Chapter 4 of 9</p>
+<h1 class='ch-title'>Login, Sessions &amp; Cookies Explained Clearly</h1>
+<p>Authentication is the #1 question both beginners and developers ask when setting up a booking agent: "Should I paste my cookies, or how do I log in?" Here is the exact, honest breakdown of all three approaches.</p>
+<h2>4.1 Side-by-Side Comparison</h2>
+<table><thead><tr><th>Method</th><th>Best For</th><th>Safe &amp; Reliable?</th><th>OTP / 2FA / CAPTCHA?</th><th>Recommendation</th></tr></thead><tbody><tr><td>1. Guest-Mode Search + Manual Checkout</td><td>Fast comparison across open sites (Goibibo, Google Flights, Skyscanner, RedBus, Booking.com)</td><td>Yes — fastest, zero secrets shared</td><td>Not needed until final payment</td><td>Start here whenever possible</td></tr><tr><td>2. On-Screen Login in Browser Pane</td><td>Member prices, IRCTC, Ticketmaster verified resale, loyalty hotel rates</td><td>Yes — credentials stay solely in browser</td><td>Yes — 100% human-completed</td><td>Best method for logged-in sites</td></tr><tr><td>3. Pasting Raw Cookies into Chat</td><td>Nothing in Antigravity's built-in browser sandbox</td><td>No — major account-hijack risk &amp; breaks</td><td>No — fails on HttpOnly &amp; bot tokens</td><td>Never use or share</td></tr></tbody></table>
+<h2>4.2 Method 1 — Guest-Mode Search (Fastest)</h2>
+<p>Most travel aggregators expose live fares, live seat counts, and interactive seat maps without signing in. Run all 3–4 parallel comparison shards as a guest first. Sign in only once at the very end on the winning tab to complete passenger entry and payment.</p>
+<h2>4.3 Method 2 — On-Screen Login in Antigravity (Recommended)</h2>
+<ol><li>The agent navigates to the site's login/booking screen and immediately pauses.</li><li>Click directly into Antigravity's visible built-in browser pane and sign in like normal Chrome — enter your username, password, Google SSO, OTP/2FA, or CAPTCHA yourself.</li><li>Switch back to chat and type: "I'm logged in, continue."</li><li>The coordinator resumes the EXACT same browser subagent conversationId (via send_message), keeping your authenticated tab, cookies, and localStorage alive. Never kill and recreate the browser agent after login, or you lose that session!</li></ol>
+<div class='callout callout-tip'><div class='callout-title'>Zero Token Cost While Idle</div><div>Leaving an authenticated or completed browser subagent idle in Antigravity costs zero tokens and preserves the open tab so follow-up checks ("now also check the return trip on the same site") reuse your login seamlessly.</div></div>
+<h2>4.4 Method 3 — Why Pasting Raw Cookies Fails (And Is Unsafe)</h2>
+<div class='callout callout-warning'><div class='callout-title'>CRITICAL SECURITY RULE: Never Share Raw Session Cookies</div><div>A session cookie (like OAUTH-*, sessionid, JSESSIONID, or auth tokens) acts exactly like a live unlocked password to your account. NEVER paste real cookies into public chats, screenshots, YouTube videos, Discord servers, blog posts, or Git repositories.</div></div>
+<ul><li>Sandbox reality: Antigravity's built-in sandboxed browser subagent does not expose raw cookie-injection APIs for arbitrary chat strings, so pasting a Cookie: header cannot authenticate its tab.</li><li>HttpOnly, Secure &amp; SameSite protections: Modern sites block JavaScript from writing sensitive auth cookies via document.cookie.</li><li>Device &amp; TLS-bound anti-bot cookies: Cookies such as Akamai (_abck, bm_s, bm_sz) or Cloudflare clearance tokens are cryptographically tied to your original browser fingerprint and IP. Copying them into another browser triggers instant invalidation or blocks.</li></ul>
+<h3>Sanctioned Pattern for Developers Building Custom Integrations</h3>
+<ul><li>Use official OAuth 2.0 flows or API keys stored in gitignored .env files or your OS keychain — never committed to source control.</li><li>When automating authorized local workflows or your own staging apps via a custom MCP server (for example, Chrome DevTools MCP), use documented browser profile persistence on your own local machine.</li><li>Never build scripts to defeat, bypass, or solve CAPTCHAs, proof-of-work gates, or access controls. Hand those moments back to the human user cleanly.</li></ul>
+</section>
+<div style='height:10px'></div>
+<section class='chapter'>
+<p class='ch-label'>Chapter 5 of 9</p>
+<h1 class='ch-title'>Universal Platform Playbooks (25+ Platforms Worldwide)</h1>
+<p>The starter kit works on any rail, bus, flight, event, or hotel site. Add the hostnames below to Settings → Browser Allowlist and use the notes to verify prices accurately.</p>
+<h2>5.1 Trains (India &amp; Worldwide)</h2>
+<table><thead><tr><th>Platform</th><th>Allowlist Host</th><th>Auth Mode</th><th>Key Live-Verification Note</th></tr></thead><tbody><tr><td>Goibibo Trains</td><td>www.goibibo.com</td><td>Guest search + live review</td><td>Verify live /trains/review/d/ URL; watch stale listing cards &amp; optional Free Cancellation toggle</td></tr><tr><td>IRCTC</td><td>www.irctc.co.in</td><td>On-screen login + CAPTCHA</td><td>Official base fares (zero OTA markup); pause for human login &amp; CAPTCHA</td></tr><tr><td>Ixigo Trains</td><td>www.ixigo.com</td><td>Guest search</td><td>Strong alternate-station suggestions &amp; waitlist trend cross-checks</td></tr><tr><td>ConfirmTkt</td><td>www.confirmtkt.com</td><td>Guest search</td><td>Great split-ticket discovery; never treat probability % as a confirmed seat</td></tr><tr><td>MakeMyTrip Rail</td><td>www.makemytrip.com</td><td>Guest search</td><td>Compare base fare separately from guarantee/cancellation add-ons</td></tr><tr><td>Trainline / Omio</td><td>www.thetrainline.com, www.omio.com</td><td>Guest search</td><td>Check split-ticket savings, non-refundable vs flex rules &amp; booking fee</td></tr><tr><td>Eurostar / DB / SNCF</td><td>www.eurostar.com, int.bahn.de, www.sncf-connect.com</td><td>Guest search</td><td>Check mandatory seat reservations, luggage rules &amp; cross-station transfers</td></tr><tr><td>Amtrak / 12Go</td><td>www.amtrak.com, 12go.asia</td><td>Guest search</td><td>Check Coach/Business/Sleeper berth tiers, dynamic fare buckets &amp; ID/passport rules</td></tr></tbody></table>
+<h2>5.2 Buses</h2>
+<table><thead><tr><th>Platform</th><th>Allowlist Host</th><th>Auth Mode</th><th>Key Live-Verification Note</th></tr></thead><tbody><tr><td>Goibibo Bus</td><td>www.goibibo.com</td><td>Guest + live seat map</td><td>Always click Select Seats to count General vs Ladies-only seats at teaser tier</td></tr><tr><td>RedBus</td><td>www.redbus.in</td><td>Guest + live seat map</td><td>Largest Indian inventory; verify &gt;= 4.0★ rating &amp; exact city vs bypass drop</td></tr><tr><td>AbhiBus</td><td>www.abhibus.com</td><td>Guest + live seat map</td><td>Good price cross-check and state-RTC bus coverage</td></tr><tr><td>FlixBus / Greyhound / Wanderu</td><td>www.flixbus.com, www.greyhound.com, www.wanderu.com</td><td>Guest search</td><td>Verify baggage limits, seat-selection fees &amp; downtown vs suburban pickup</td></tr></tbody></table>
+<h2>5.3 Flights</h2>
+<table><thead><tr><th>Platform</th><th>Allowlist Host</th><th>Auth Mode</th><th>Key Live-Verification Note</th></tr></thead><tbody><tr><td>Google Flights</td><td>www.google.com</td><td>Guest search</td><td>Fast baseline &amp; adjacent-date calendar; confirm bag rules on carrier link</td></tr><tr><td>Skyscanner / Kayak</td><td>www.skyscanner.net, www.kayak.com</td><td>Guest search</td><td>Multi-OTA comparison; watch self-transfer warnings &amp; OTA checkout fees</td></tr><tr><td>MakeMyTrip / Goibibo / Cleartrip</td><td>www.makemytrip.com, www.goibibo.com, www.cleartrip.com</td><td>Guest (login for coupons)</td><td>Check base + convenience fee; verify cabin vs checked bag weight</td></tr></tbody></table>
+<h2>5.4 Movies, Concerts &amp; Live Events</h2>
+<table><thead><tr><th>Platform</th><th>Allowlist Host</th><th>Auth Mode</th><th>Key Live-Verification Note</th></tr></thead><tbody><tr><td>BookMyShow</td><td>in.bookmyshow.com</td><td>Guest seat map (login to pay)</td><td>Verify N contiguous seats, format (2D/3D/IMAX), row distance &amp; convenience fee</td></tr><tr><td>District / Paytm Insider</td><td>www.district.in, insider.in</td><td>Guest browse</td><td>Check standing vs seated tier inclusions, gate timings &amp; refund rules</td></tr><tr><td>Ticketmaster / Fandango / StubHub</td><td>www.ticketmaster.com, www.fandango.com, www.stubhub.com</td><td>Guest / on-screen login</td><td>Inspect all-in price WITH fees, obstructed-view notes &amp; mobile-transfer rules</td></tr></tbody></table>
+<h2>5.5 Hotels &amp; Stays</h2>
+<table><thead><tr><th>Platform</th><th>Allowlist Host</th><th>Auth Mode</th><th>Key Live-Verification Note</th></tr></thead><tbody><tr><td>Booking.com / Agoda</td><td>www.booking.com, www.agoda.com</td><td>Guest search</td><td>Compare TOTAL stay price incl. taxes, free-cancellation deadline &amp; breakfast</td></tr><tr><td>MakeMyTrip Hotels</td><td>www.makemytrip.com</td><td>Guest search</td><td>Check base + GST + pay-at-hotel vs prepay cancellation policy</td></tr><tr><td>Airbnb</td><td>www.airbnb.com</td><td>Guest search</td><td>Compare total after cleaning &amp; service fees; check self check-in rules</td></tr></tbody></table>
+<h2>5.6 Bring-Your-Own-Platform Template (Onboard Any Site in 2 Minutes)</h2>
+<p>Copy and fill in these 6 lines inside platform-playbooks.md to teach your agent any local railway, bus, ferry, cinema, or event site anywhere in the world:</p>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>markdown</div><pre>### &lt;Platform Name&gt;
+- Allowlist Domain: www.example.com
+- Category: Train / Bus / Flight / Event / Hotel / Ferry
+- Search URL Pattern: https://www.example.com/search?from=&lt;SRC&gt;&amp;to=&lt;DST&gt;&amp;date=&lt;YYYY-MM-DD&gt;&amp;pax=&lt;N&gt;
+- Auth Mode: Guest-first | On-screen login required | CAPTCHA expected at checkout
+- Live Verification Step: Which preview page or seat-map button shows live price &amp; seat count?
+- Common Teaser Traps: (e.g., hidden booking fees, Ladies-only tiers, pre-checked insurance, dynamic surge)</pre></div>
+</section>
+<div style='height:10px'></div>
+<section class='chapter'>
+<p class='ch-label'>Chapter 6 of 9</p>
+<h1 class='ch-title'>Live Verification, Waitlist Odds &amp; Hidden Traps</h1>
+<p>Finding cheap tickets is easy; finding cheap tickets that ACTUALLY exist for all N people in your group is where most automation breaks. Follow this verification playbook on every search.</p>
+<h2>6.1 Real-World Case Study: Why Live Checks Saved Hours &amp; Thousands</h2>
+<p>In a live benchmark search for Delhi → Varanasi (peak New Year week, 3 travelers), every direct 3E/3A train appeared sold out — yet 4 parallel Antigravity shards uncovered:</p>
+<ul><li>Stale search-card traps caught: A flagship train advertised AVL 27 on the listing page but returned live GNWL 65 on its review page; a Sleeper split leg shifted from AVL 13 to RLWL 13 within ~80 minutes.</li><li>Split-seat bottlenecks caught: Several "Confirmed Options" displayed ₹565–₹770 cheap fares, hiding that Leg 2 only had AVL 1 left (useless for 3 travelers).</li><li>Bus teaser traps caught: One AC bus listed ₹876 (35 left), but its live seat map showed General seats sold out — real General price started at ₹1,486 (₹4,458+ for 3). Another ₹696 bus had only 2 General + 4 Ladies-only seats at ₹696.</li><li>Hidden confirmed wins found: Live verified confirmed journeys surfaced at ₹520–₹580/person (same-train SL+SL splits and Prayagraj hub combos) and ₹999/seat for a 4.7★ direct AC bus with 3 verified General seats.</li></ul>
+<h2>6.2 Rail Quota &amp; Waitlist Reality Ladder</h2>
+<table><thead><tr><th>Priority</th><th>Status Code</th><th>What It Really Means for N Travelers</th><th>Peak-Season Verdict</th></tr></thead><tbody><tr><td>1</td><td>AVL &gt;= N</td><td>Confirmed seats/berths available RIGHT NOW for your whole group</td><td>Safe — book promptly</td></tr><tr><td>2</td><td>RAC (low, e.g. 1–20)</td><td>Guaranteed boarding &amp; shared sitting berth; upgrades as cancellations happen</td><td>Doable — strong confirm odds</td></tr><tr><td>3</td><td>GNWL (General WL)</td><td>Highest cancellation priority pool; pulls from entire route origin cancellations</td><td>Moderate if &lt;= 15–20 with 7+ days left; risky above 30</td></tr><tr><td>4</td><td>PQWL / RLWL</td><td>Small Pooled / Remote Location quota — very few cancellations feed it</td><td>Risky for groups even at WL 8–15</td></tr><tr><td>5</td><td>REGRET</td><td>Booking quota closed completely</td><td>Rule out immediately</td></tr></tbody></table>
+<div class='callout callout-important'><div class='callout-title'>Watch Out for Marketing Badges &amp; Partial-WL Tickets</div><div>• Badges like "CONFIRMED or 2x Refund" or "High Chances" are NOT confirmed tickets — they are paid/promo refund guarantees if your waitlist fails.<br>• On Indian Railways, a fully waitlisted e-ticket auto-cancels for a refund (cannot board). Check whether all N passengers clear before relying on it.<br>• Always compute Door-to-Door Cost = Base Ticket Total (N pax) + Estimated Last-Mile Auto/Cab (satellite stations or bypass bus drops) + Mandatory Fees.</div></div>
+<h2>6.3 Category-by-Category Live Verification Checklist</h2>
+<table><thead><tr><th>Category</th><th>Mandatory Live Check Before Recommending</th></tr></thead><tbody><tr><td>Trains</td><td>Open live review page · Check AVL &gt;= N on EVERY split leg · Flag halts &lt;= 5 min · Separate base fare from Free Cancellation / insurance</td></tr><tr><td>Buses</td><td>Open live seat map · Count General vs Ladies-only seats at teaser tier · Verify operator rating (&gt;= 4.0★) · Note city vs bypass drop</td></tr><tr><td>Flights</td><td>Open fare-family selection screen · Confirm cabin vs checked bag weight · Flag self-transfer &amp; terminal changes · Check change fees</td></tr><tr><td>Movies / Events</td><td>Open live seat map · Verify N contiguous seats in a good row · Include platform convenience fee + tax in final total</td></tr><tr><td>Hotels</td><td>Check TOTAL stay price incl. taxes/cleaning/resort fees · Confirm free-cancellation cutoff date · Verify check-in / ID policy</td></tr></tbody></table>
+</section>
+<section class='chapter chapter-break'>
+<p class='ch-label'>Chapter 7 of 9</p>
+<h1 class='ch-title'>Complete Self-Contained Plugin &amp; Skills Source Files</h1>
+<p>Every file from the universal-ticket-agent plugin is embedded verbatim below. Even if someone receives ONLY this PDF or Word document (with no Git repo or zip attached), they can recreate the full working Antigravity plugin in under 3 minutes.</p>
+<h2>7.0 One-Command Folder Skeleton (Optional Shortcut)</h2>
+<h3>Windows (PowerShell)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>powershell</div><pre># Windows (PowerShell) — Recreate the complete plugin folder from scratch, then copy globally
+$base = "$env:USERPROFILE\.gemini\config\plugins\universal-ticket-agent"
+New-Item -ItemType Directory -Force -Path `
+  "$base\rules", `
+  "$base\skills\universal-ticket-finder\references", `
+  "$base\skills\parallel-agent-orchestrator" | Out-Null
+
+# Next, save each of the 5 files from Sections 7.1–7.5 into the matching path under $base:
+#   $base\plugin.json
+#   $base\rules\AGENTS.md
+#   $base\skills\universal-ticket-finder\SKILL.md
+#   $base\skills\universal-ticket-finder\references\platform-playbooks.md
+#   $base\skills\parallel-agent-orchestrator\SKILL.md
+Write-Host "Plugin skeleton created at: $base"</pre></div>
+<h3>macOS / Linux (Bash / Zsh)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>bash</div><pre># macOS / Linux (Bash / Zsh) — Recreate the complete plugin folder globally
+BASE="$HOME/.gemini/config/plugins/universal-ticket-agent"
+mkdir -p \
+  "$BASE/rules" \
+  "$BASE/skills/universal-ticket-finder/references" \
+  "$BASE/skills/parallel-agent-orchestrator"
+
+# Next, save each of the 5 files from Sections 7.1–7.5 into the matching path under $BASE:
+#   $BASE/plugin.json
+#   $BASE/rules/AGENTS.md
+#   $BASE/skills/universal-ticket-finder/SKILL.md
+#   $BASE/skills/universal-ticket-finder/references/platform-playbooks.md
+#   $BASE/skills/parallel-agent-orchestrator/SKILL.md
+echo "Plugin skeleton created at: $BASE"</pre></div>
+<h2>7.1 plugin.json</h2>
+<p>Save to: .agents/plugins/universal-ticket-agent/plugin.json  (or replace .agents/plugins/ with ~/.gemini/config/plugins/ for global install)</p>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>json</div><pre>{
+  "name": "universal-ticket-agent",
+  "author": "Antigravity Universal Ticket Agent Kit",
+  "description": "General-purpose multi-agent ticket search, live verification, and human-in-the-loop booking assistant for trains, buses, flights, movies, events, and hotels on any platform."
+}</pre></div>
+<h2>7.2 AGENTS.md (Always-On Safety &amp; Verification Rules)</h2>
+<p>Save to: .agents/plugins/universal-ticket-agent/rules/AGENTS.md  (or replace .agents/plugins/ with ~/.gemini/config/plugins/ for global install)</p>
+<div class='code-wrap'><div class='code-lang'>markdown</div><pre># Universal Ticket Agent Safety &amp; Verification Rules
+
+Always follow these rules whenever searching, comparing, live-checking, or preparing ticket bookings across any website or platform (trains, buses, flights, ferries, movies, concerts, sports events, or hotels).
+
+## 1. Read-Only Search &amp; Human-in-the-Loop Checkout
+- Operate strictly in **read-only research mode** by default.
+- **NEVER** enter passenger/attendee personal details (PII), government IDs, phone numbers, email addresses, passwords, OTPs, UPI IDs, bank credentials, or card/payment details.
+- **NEVER** click final payment, order placement, booking confirmation, or cancellation buttons.
+- Hand control back to the user on the open checkout/review tab so the human completes personal details and payment directly.
+
+## 2. Login, Cookies &amp; CAPTCHA Handoff
+- **NEVER** attempt to solve, click through, wait out, or bypass CAPTCHAs, anti-bot gates, login walls, or access controls.
+- **NEVER** ask users to copy/paste raw browser cookies, OAuth tokens, or passwords into chats, prompts, skill files, or Git repositories.
+- Whenever a site requires sign-in, 2FA/OTP, or a CAPTCHA to view live fares or seat maps:
+  1. Pause immediately on that exact page.
+  2. Ask the user to complete login/CAPTCHA directly inside the **visible browser pane**.
+  3. Once the user confirms, resume in the **exact same open tab** (do not open a fresh tab that drops session state).
+
+## 3. Live Verification Over Cached Listings
+- Never treat cached search cards, "starting from" teaser prices, or marketing badges (e.g., `"High Chances"`, `"Confirmed or 2x Refund"`, `"Best Deal"`) as confirmed inventory.
+- For **trains, flights, and hotels**, always verify exact live availability, fare rules, baggage/cancellation policies, and taxes/fees on the live review/selection page (read-only, without filling PII).
+- For **buses, movies, and live events**, always open the live **seat map** at the advertised price tier to verify:
+  - Enough **eligible seats** exist for all `N` people (e.g., General vs Ladies-only restrictions on buses; contiguous seats for movies/concerts).
+  - Exact tier pricing (catching teaser-tier sellouts where extra seats cost much more).
+- For **split-seat or multi-leg itineraries**, verify every single leg has live confirmed inventory `&gt;= N`, and warn clearly whenever a transfer/halt is tight (`&lt;= 5 min` same-train halt or `&lt; 60 min` hub transfer).
+
+## 4. Full Price &amp; Location Transparency
+- Always report **base price per ticket** AND **total base price for `N` tickets** separately from optional add-ons (Free Cancellation, travel insurance, meal bundles, convenience fees, GST, resort/city taxes).
+- Call out **location/last-mile caveats** when suggesting satellite stations, bypass bus drops, or secondary airports.
+- For rail waitlists, distinguish `AVL &gt;= N` (confirmed), `RAC` (guaranteed boarding/shared berth), `GNWL` (general priority), `PQWL`/`RLWL` (small pooled quota, risky for groups), and `REGRET` (closed).
+
+## 5. Smart Parallelism
+- Default to **3–4 non-overlapping browser subagents** (using a fast model such as `flash` when supported) unless the user explicitly asks for more.
+- Leave idle browser subagents alive so follow-up checks or checkout handoffs reuse open authenticated tabs cleanly.</pre></div>
+<h2>7.3 universal-ticket-finder/SKILL.md (6-Phase Runbook)</h2>
+<p>Save to: .agents/plugins/universal-ticket-agent/skills/universal-ticket-finder/SKILL.md  (or replace .agents/plugins/ with ~/.gemini/config/plugins/ for global install)</p>
+<div class='code-wrap'><div class='code-lang'>markdown</div><pre>---
+name: universal-ticket-finder
+description: &gt;-
+  Use this skill when the user asks to search, compare, live-verify, or prepare
+  bookings for tickets across any platform — trains, buses, flights, ferries,
+  movies, concerts, sports events, or hotels — including parallel browser search,
+  on-screen login handoff, live seat-map checks, split/hub routing, and waitlist
+  or total-fare breakdowns.
+---
+
+# Universal Ticket Finder
+
+A platform-agnostic, 6-phase runbook for finding the **cheapest, genuinely available, live-verified** tickets for a solo traveler or group on any booking website worldwide.
+
+## Platform Playbooks
+Before navigating a specific website, read [references/platform-playbooks.md](./references/platform-playbooks.md) for URL patterns, guest-vs-login notes, Allowlist domains, and a 6-field template for onboarding any new platform.
+
+---
+
+## Phase 1: Intake (Any Ticket Category)
+
+Extract or clarify these 7 details:
+1. **Category:** Train / Bus / Flight / Ferry / Movie / Live Event / Hotel.
+2. **Origin / Venue &amp; Destination:** Expand major cities to practical nearby options (e.g., all city rail stations, secondary airports, nearby cinemas/venues).
+3. **Date(s) &amp; Time Window:** Exact date(s), day of week, morning/overnight/showtime preference.
+4. **Group Size (`N`):** Crucial for verifying `AVL &gt;= N` on every leg and contiguous seating.
+5. **Budget Ceiling:** Target price per ticket (and whether taxes/last-mile travel count inside the cap).
+6. **Class / Tier / Constraints:** e.g., rail `3E`/`3A`/`SL`/`CC`, bus AC Sleeper vs Seater &amp; Ladies-only eligibility, flight cabin bag vs checked bag, movie row/format (IMAX/2D), hotel free-cancellation requirement.
+7. **Platform(s):** User-named sites, or suggest guest-friendly discovery sites first when the official site enforces login/CAPTCHA.
+
+## Phase 2: Guest-First + On-Screen Login Strategy
+
+1. **Try Guest Mode First:** Many comparison platforms expose live prices, seat counts, and seat maps without signing in (e.g., Goibibo, Google Flights, Skyscanner, RedBus, Booking.com).
+2. **On-Screen Login Handoff (Never Ask for Cookies):** If the target platform requires login, 2FA/OTP, or a CAPTCHA:
+   - Stop immediately on the login/CAPTCHA screen.
+   - Ask the user to sign in directly in the **visible browser pane**.
+   - Wait for the user's reply, then **resume in that exact same browser subagent/tab** (`send_message`) so the authenticated browser session stays intact.
+   - Do **not** launch a brand-new tab or ask the user to paste raw cookies or passwords into chat.
+
+## Phase 3: 3–4 Parallel Shard Fan-Out
+
+Use the `parallel-agent-orchestrator` skill to split independent searches across **3–4 non-overlapping browser shards** adapted to the category:
+
+| Category | Shard 1 | Shard 2 | Shard 3 | Shard 4 |
+|---|---|---|---|---|
+| **Trains** | Direct routes &amp; longer-route quotas | Same-train split-seat &amp; mixed classes (`SL+3E`, `SL+3A`) | Nearby hub transfers (`D` &amp; `D+1`) | Direct AC bus fallback |
+| **Buses** | Platform A (sorted cheapest) | Platform B price cross-check | High-rated (`&gt;= 4.0★`) sleepers | Nearby departure/drop stops |
+| **Flights** | Direct flights | 1-stop budget carriers | Nearby/alternate airports | Adjacent dates (`D-1` / `D+1`) |
+| **Movies / Events** | Primary ticketing platform | Secondary platform / direct cinema | Earlier/later showtimes | Nearby theaters / seat tiers |
+| **Hotels** | City center (`Free Cancel`) | Budget/near-transit picks | Alternate OTA price check | Total-with-tax comparison |
+
+## Phase 4: Category-Specific Live Verification Checklist
+
+Never trust search-result cards alone. Open the live preview or seat map for every finalist:
+
+- **Trains:**
+  - Verify exact live status on the review/preview page: `AVL &lt;count&gt;`, `RAC &lt;num&gt;`, `GNWL`, `PQWL`, `RLWL`, or `REGRET`.
+  - On split-seat or 2-train combos, verify `AVL &gt;= N` on **every single leg** and note exact halt/transfer duration (warn on `&lt;= 5 min` same-train halts or `&lt; 60 min` hub transfers).
+  - Separate base fare from optional Free Cancellation / insurance add-ons.
+  - Note partial-WL risk for groups and last-mile cab distance for satellite stations.
+- **Buses:**
+  - Open the live **seat map** at the cheapest advertised tier.
+  - Count **General** vs **Ladies-only** seats actually left at that price; if only 2 cheap seats remain for 3 people, compute the true mixed-tier total.
+  - Record operator rating (`&gt;= 4.0★` preferred), boarding pickup point(s), and exact city vs bypass drop point.
+- **Flights:**
+  - Click through to the fare-family / review screen (before passenger details).
+  - Check **cabin vs checked baggage**, seat-selection fees, layover airport/terminal changes, and refund/change penalties.
+- **Movies &amp; Live Events:**
+  - Open the live seat map to verify **`N` contiguous seats** in a good viewing zone.
+  - Check final checkout fee preview (convenience fee + tax + dynamic/platinum pricing).
+- **Hotels:**
+  - Verify **all-in stay total** (nightly rate × nights + taxes + resort/cleaning fees), free-cancellation deadline, and check-in/ID rules.
+
+## Phase 5: Clear Decision Output
+
+Present one concise, synced answer:
+1. **Top Bottom-Line Picks:** Cheapest Confirmed, Best Overall Value, Easiest/Zero-Hassle, Best Backup.
+2. **Live-Verified Confirmed Table (`AVL &gt;= N`):** Name/Operator, Route/Venue &amp; Timings, Drop/Location Note, Class/Tier &amp; Booking Type, Live Seat Count per leg, Base Fare (1 ticket / `N` tickets).
+3. **Backup / Waitlist Odds Table (if sold out):** Realistic odds (e.g., `RAC` vs `GNWL` vs `PQWL`/`RLWL`).
+4. **Ruled-Out Traps:** Stale cached cards, single-seat split bottlenecks (`AVL 1` on Leg 2), sold-out teaser tiers, Ladies-only mismatches, poor ratings (`&lt; 3.5★`), hidden fees, or cancelled services.
+5. **Ready-to-Book Handoff:** Direct URLs to each winning leg/page + confirm the winning tab is left open in the browser pane for the user to sign in, uncheck optional upsells, enter details, and pay manually.
+
+## Phase 6: Final Pre-Send Validation
+- Every "Confirmed" item has live-verified availability `&gt;= N` across **all** legs/seats.
+- Group totals equal the exact sum for all `N` travelers (including mixed-tier pricing when applicable).
+- No real cookies, credentials, OTPs, or personal PII appear anywhere in the output.</pre></div>
+<h2>7.4 platform-playbooks.md (25+ Global Platforms)</h2>
+<p>Save to: .agents/plugins/universal-ticket-agent/skills/universal-ticket-finder/references/platform-playbooks.md  (or replace .agents/plugins/ with ~/.gemini/config/plugins/ for global install)</p>
+<div class='code-wrap'><div class='code-lang'>markdown</div><pre># Universal Booking Platform Playbooks
+
+Use this reference to configure your Antigravity **Browser Allowlist** and guide browser agents across **any** ticket booking site worldwide.
+
+&gt; **Note:** URLs and UI flows change over time. Always verify the rendered origin, destination/venue, date, passenger count, class/tier, and total price on screen.
+
+---
+
+## 1. Trains (India &amp; Worldwide)
+
+| Platform | Allowlist Host | Auth Mode | Live-Check Notes |
+|---|---|---|---|
+| **Goibibo Trains** | `www.goibibo.com` | Guest search + live review | Listing cards cache stale availability; always verify `/trains/review/d/` (`query=SRC-DST-YYYYMMDD-TRAIN-CLASS-GN&amp;boardingStn=BOARD`). Watch out for optional Free Cancellation toggle. |
+| **IRCTC** | `www.irctc.co.in` | **On-screen login + CAPTCHA** | Official base fares (zero OTA markup). Pause on login/CAPTCHA so the user signs in directly in the browser pane. |
+| **Ixigo Trains** | `www.ixigo.com` | Guest search (login at checkout) | Good alternate-station suggestions &amp; WL trend cross-checks. |
+| **ConfirmTkt** | `www.confirmtkt.com` | Guest search | Useful for split-ticket discovery; never present probability % as confirmed seats. |
+| **MakeMyTrip Rail** | `www.makemytrip.com` | Guest search | Compare base fare separately from guarantee/cancellation add-ons. |
+| **Trainline / Omio** | `www.thetrainline.com`, `www.omio.com` | Guest search | Check split-ticket savings, non-refundable vs flex rules, station changes, and booking fee. |
+| **Eurostar / DB / SNCF** | `www.eurostar.com`, `int.bahn.de`, `www.sncf-connect.com` | Guest search | Check seat-reservation requirement, luggage allowance, and cross-station transfers. |
+| **Amtrak / 12Go** | `www.amtrak.com`, `12go.asia` | Guest search | Verify Coach vs Business vs Sleeper berth type, dynamic fare buckets, and ID/passport rules. |
+
+## 2. Buses
+
+| Platform | Allowlist Host | Auth Mode | Live-Check Notes |
+|---|---|---|---|
+| **Goibibo Bus** | `www.goibibo.com` | Guest search + live seat map | Always open **Select Seats** to count General vs Ladies-only seats at the teaser fare. Check city center vs bypass drop points. |
+| **RedBus** | `www.redbus.in` | Guest search + live seat map | Largest inventory in India; verify operator rating (`&gt;= 4.0★`), live seat colors (General vs Ladies), and boarding landmarks. |
+| **AbhiBus** | `www.abhibus.com` | Guest search + live seat map | Good price cross-check and state-RTC bus coverage. |
+| **FlixBus / Greyhound / Wanderu** | `www.flixbus.com`, `www.greyhound.com`, `www.wanderu.com` | Guest search | Check bag-size limits, dynamic seat-selection fees, and suburban vs downtown pickup stops. |
+
+## 3. Flights
+
+| Platform | Allowlist Host | Auth Mode | Live-Check Notes |
+|---|---|---|---|
+| **Google Flights** | `www.google.com` | Guest search | Fast baseline across carriers &amp; adjacent-date calendars; verify baggage tier on carrier link. |
+| **Skyscanner / Kayak** | `www.skyscanner.net`, `www.kayak.com` | Guest search | Good multi-OTA comparison; watch for self-transfer warnings and hidden OTA fees. |
+| **MakeMyTrip / Goibibo / Cleartrip** | `www.makemytrip.com`, `www.goibibo.com`, `www.cleartrip.com` | Guest search (login for coupons) | Check base fare + convenience fee before discounts; verify cabin vs checked bag weight. |
+
+## 4. Movies &amp; Live Events
+
+| Platform | Allowlist Host | Auth Mode | Live-Check Notes |
+|---|---|---|---|
+| **BookMyShow** | `in.bookmyshow.com` | Guest seat-map preview (login at checkout) | Verify `N` contiguous seats, screen format (2D/3D/IMAX), row distance, and convenience fee preview. |
+| **District / Paytm Insider** | `www.district.in`, `insider.in` | Guest listing (login for checkout) | Compare event tier inclusions (standing vs seated), entry timings, and refund policy. |
+| **Ticketmaster / Fandango / StubHub** | `www.ticketmaster.com`, `www.fandango.com`, `www.stubhub.com` | Guest browse / **on-screen login for verified resale** | Always inspect **all-in price with fees** and check obstructed-view / mobile-transfer notes. |
+
+## 5. Hotels &amp; Stays
+
+| Platform | Allowlist Host | Auth Mode | Live-Check Notes |
+|---|---|---|---|
+| **Booking.com / Agoda** | `www.booking.com`, `www.agoda.com` | Guest search | Always compare **total stay price including taxes**, free-cancellation cutoff date, and breakfast inclusion. |
+| **MakeMyTrip Hotels** | `www.makemytrip.com` | Guest search | Check base + GST + pay-at-hotel vs prepay cancellation rules. |
+| **Airbnb** | `www.airbnb.com` | Guest search | Check total price after cleaning/service fees and house check-in rules. |
+
+---
+
+## 6. Bring-Your-Own-Platform Template (Add Any Site in 2 Minutes)
+
+Copy this 6-field block below for any regional or specialty booking site:
+
+```markdown
+### &lt;Platform Name&gt;
+- **Allowlist Domain:** `www.example.com`
+- **Category:** Train / Bus / Flight / Event / Hotel / Ferry
+- **Search URL Pattern:** `https://www.example.com/search?from=&lt;SRC&gt;&amp;to=&lt;DST&gt;&amp;date=&lt;YYYY-MM-DD&gt;&amp;pax=&lt;N&gt;`
+- **Auth Mode:** Guest-first | On-screen login required | CAPTCHA expected at checkout
+- **Live Verification Step:** Which preview page or seat-map button exposes real-time price &amp; seat count?
+- **Common Teaser Traps:** (e.g., hidden booking fees, Ladies-only tiers, pre-checked insurance, dynamic surge)
+```</pre></div>
+<h2>7.5 parallel-agent-orchestrator/SKILL.md (3-4 Shard Orchestration)</h2>
+<p>Save to: .agents/plugins/universal-ticket-agent/skills/parallel-agent-orchestrator/SKILL.md  (or replace .agents/plugins/ with ~/.gemini/config/plugins/ for global install)</p>
+<div class='code-wrap'><div class='code-lang'>markdown</div><pre>---
+name: parallel-agent-orchestrator
+description: &gt;-
+  Use this skill when searching multiple routes, dates, classes, venues, or
+  booking platforms in parallel using 3–4 browser subagents, handling on-screen
+  login handoffs without losing session tabs, preventing SPA timeouts, and
+  syncing live verified results into one decision table.
+---
+
+# Parallel Browser Agent Orchestrator
+
+A reusable coordination pattern for running **3–4 live browser checks simultaneously** and merging verified results fast without redundant clicks, timeouts, or lost login sessions.
+
+---
+
+## 1. Pick the Right Parallelism
+- **Sweet spot: 3–4 non-overlapping browser subagents**, pinned to a fast model (`flash` when supported).
+- Only scale above 4 if the user explicitly asks AND every shard is genuinely independent — excessive parallel tabs slow down rendering and trigger site rate limits or anti-bot gates.
+- Every shard must own a **strictly disjoint slice** (by route, hub, departure window, platform, or date).
+
+## 2. Subagent Brief Checklist
+Include these 5 items in every delegated browser prompt:
+1. **Exact Shard Scope:** Name the exact routes, trains, venues, or platform URLs to check — and what *other* agents cover so it never duplicates work.
+2. **Completion Format:** Request a compact structured table (live status, exact base price for 1 and `N`, key restrictions/halt/location notes).
+3. **Read-Only + Safety Rule:** Zero PII, zero payment, stop immediately on CAPTCHA/bot block (`BLOCKED`), pause for human **on-screen login** when required.
+4. **Fast Shortcut URLs:** Provide direct search/review URL patterns when known so the agent skips slow form filling.
+5. **Freshness Requirement:** Clearly label cached listing values vs freshly verified live review/seat-map output.
+
+## 3. On-Screen Login Session Continuity
+- When a browser subagent pauses for **login, 2FA/OTP, or CAPTCHA**:
+  1. Ask the user to complete it directly in that visible browser tab.
+  2. Call `send_message` on the **existing subagent `conversationId`** to resume in the exact same open tab.
+  3. **Never** kill and spawn a replacement browser subagent after login — that discards the authenticated session state!
+
+## 4. Keep Heavy Booking SPAs Fast &amp; Timeout-Free
+Modern travel/ticketing sites render 50–100+ cards and heavy React/Next.js trees:
+- Set a wide desktop viewport immediately (e.g., `1400x900`) so filters, calendars, and seat maps are not clipped.
+- Apply sidebar filters early (`Available only`, target class/tier, AC, sort low-to-high) to cut DOM size.
+- **Avoid** broad `page.getByText(...).first()` or `.count()` across huge unfiltered DOM trees — use scoped locators (`page.locator('button, li').filter({ hasText: '...' })`) or single `body.innerText()` extraction.
+- Jump straight to **direct review/price preview URLs** via `page.goto(...)` instead of slow modal-click + `goBack()` loops.
+
+## 5. Reactive Syncing &amp; Conflict Resolution
+- **Do NOT poll** in a loop after spawning subagents — wait for reactive completion messages.
+- If the user asks to hurry while shards are still running, send a brief `SPEED UPDATE` asking active shards to return verified findings within 1–2 steps.
+- **Leave idle browser subagents open** (zero token cost when idle; preserves tabs for follow-up `"open the winning option"` requests).
+- **Verify against host-observed facts** (`visited_origins`, `blocked_origins`, screenshots) before stating results as verified.
+- **Resolve time conflicts by newest live check:** If Shard A saw `AVL 13` at 11:45 and Shard B saw `RLWL 13` at 13:09, always display the **newest live status** with a quick freshness note.</pre></div>
+</section>
+<section class='chapter chapter-break'>
+<p class='ch-label'>Chapter 8 of 9</p>
+<h1 class='ch-title'>Ready-to-Use Prompt Playbook (8 Fill-in-the-Blank Prompts)</h1>
+<p>Copy any prompt below directly into Google Antigravity and replace the &lt;BRACKETED&gt; placeholders:</p>
+<h3>Prompt 1 — 4-Agent Group Train Search (Fastest + Cheapest)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>Find the cheapest confirmed seats for &lt;3&gt; people from &lt;ORIGIN&gt; to &lt;DESTINATION&gt; on &lt;DATE&gt; in &lt;3E, 3A, or SL&gt; using &lt;Goibibo / IRCTC&gt;. Run 4 parallel browser agents across non-overlapping shards: (1) direct trains &amp; longer-route quotas, (2) same-train split tickets, (3) nearby hub transfers (D and D+1), and (4) direct AC buses as fallback. Live-verify every finalist on review pages and seat maps — never trust cached cards. Show base fare for 1 person and all &lt;3&gt;, and stop before payment.</pre></div>
+<h3>Prompt 2 — Ultra-Budget Sweep (Target Cap e.g. ₹700 / $50)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>Find the cheapest genuinely confirmed (AVL &gt;= &lt;N&gt;) way from &lt;ORIGIN&gt; to &lt;DESTINATION&gt; on &lt;DATE&gt; for &lt;N&gt; people around &lt;BUDGET&gt;/person. Check economy/sleeper tiers, mixed splits (e.g. SL+3E / SL+3A), hub connections, and &gt;= 4.0★ direct AC buses. Include estimated last-mile cab/auto cost if arriving at a satellite station or bypass drop.</pre></div>
+<h3>Prompt 3 — On-Screen Login Flow (IRCTC / Member-Only Platforms)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>Open &lt;PLATFORM&gt; and search &lt;ORIGIN&gt; to &lt;DESTINATION&gt; on &lt;DATE&gt; for &lt;N&gt; travelers. If a login wall, OTP/2FA, or CAPTCHA appears, pause immediately and tell me so I can sign in on-screen in the browser pane. After I confirm, continue checking live fares in that EXACT same open tab.</pre></div>
+<h3>Prompt 4 — Waitlist &amp; Quota Reality Check (Trains)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>Check live review-page status (NOT cached search listings) for trains &lt;TRAIN NUMBERS&gt; from &lt;ORIGIN&gt; to &lt;DESTINATION&gt; on &lt;DATE&gt; in &lt;SL, 3E, 3A&gt;. Separate AVL, RAC, GNWL, PQWL, RLWL, and REGRET, and rank realistic confirmation odds for &lt;N&gt; people travelling together.</pre></div>
+<h3>Prompt 5 — Direct AC Bus Seat-Map Sweep</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>Search &lt;RedBus / Goibibo Bus / FlixBus&gt; for direct AC buses from &lt;CITY A&gt; to &lt;CITY B&gt; on &lt;DATE&gt; sorted lowest price first. Filter &gt;= 4.0★ operators, open the live seat map on the top 5 cheapest buses, count General vs Ladies-only seats at the advertised fare, and verify exact pickup/drop points for &lt;N&gt; seats.</pre></div>
+<h3>Prompt 6 — Multi-Platform Flight Comparison</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>Run 3 parallel browser agents on Google Flights, Skyscanner, and &lt;MakeMyTrip / airline site&gt; for &lt;ORIGIN AIRPORT&gt; to &lt;DESTINATION AIRPORT&gt; on &lt;DATE&gt; (&lt;N&gt; travelers). Compare direct vs 1-stop options, cabin vs checked bag limits, self-transfer warnings, and real total checkout fare (before payment).</pre></div>
+<h3>Prompt 7 — Movies &amp; Live Events (Contiguous Seats)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>Check &lt;BookMyShow / Ticketmaster / Fandango&gt; for &lt;MOVIE OR EVENT&gt; in &lt;CITY&gt; on &lt;DATE&gt; using 3 parallel agents across showtimes or platforms. Open live seat maps to find &lt;N&gt; contiguous seats in a good middle-row zone, and compare total price INCLUDING convenience fees and taxes.</pre></div>
+<h3>Prompt 8 — Hotels All-In Tax Comparison (Or Onboard a New Site)</h3>
+<div class='code-wrap code-wrap-short'><div class='code-lang'>text</div><pre>Compare Booking.com, Agoda, and &lt;MakeMyTrip / Airbnb&gt; in parallel for &lt;CITY&gt; (&lt;CHECK-IN&gt; to &lt;CHECK-OUT&gt;, &lt;N&gt; guests, budget &lt;BUDGET&gt;/night). Show ALL-IN total stay price (incl. taxes, cleaning &amp; resort fees), free-cancellation cutoff date, and guest rating. (Dev tip: swap this to ask the agent to append a new 6-field site entry to platform-playbooks.md!)</pre></div>
+</section>
+<div style='height:10px'></div>
+<section class='chapter'>
+<p class='ch-label'>Chapter 9 of 9</p>
+<h1 class='ch-title'>Troubleshooting, Performance Tuning &amp; Responsible Use</h1>
+<h2>9.1 Quick Troubleshooting Table</h2>
+<table><thead><tr><th>Symptom / Issue</th><th>Likely Cause</th><th>Exact Fix</th></tr></thead><tbody><tr><td>Listing said AVL 27, checkout says GNWL 65</td><td>Search results serve stale cached snapshots</td><td>Always verify on live review/checkout preview pages &amp; bus seat maps</td></tr><tr><td>Browser agent times out on large travel SPA</td><td>Heavy DOM (50–100+ cards) + slow getByText queries</td><td>Set viewport 1400x900, apply sidebar filters early, use scoped locators or direct review URLs</td></tr><tr><td>Logged-in session disappeared on resume</td><td>A new browser subagent was spawned instead of resuming</td><td>Always call send_message on the EXISTING idle browser subagent conversationId</td></tr><tr><td>Tabs feel sluggish or site rate-limits requests</td><td>Too many concurrent browser tabs (6–10+)</td><td>Stick to the 3–4 parallel shard sweet spot using a fast model (flash)</td></tr><tr><td>Cheap split ticket fails for group of N</td><td>Leg 2 only has AVL 1 or AVL 2 remaining</td><td>Check live AVL &gt;= N independently on every single segment</td></tr><tr><td>Checkout price suddenly jumped ₹240+/pax</td><td>Pre-checked upsells (Free Cancellation, insurance, meals)</td><td>Explicitly uncheck optional add-ons to verify true base fare + mandatory fees</td></tr><tr><td>Plugin doesn't appear in Skills &amp; Customizations</td><td>Wrong folder nesting or invalid JSON/YAML frontmatter</td><td>Confirm path is .agents/plugins/universal-ticket-agent/plugin.json, validate JSON, keep AGENTS.md frontmatter-free</td></tr></tbody></table>
+<h2>9.2 Responsible Automation &amp; Final Pre-Booking Checklist</h2>
+<ul><li>☐ Zero secrets shared — never paste passwords, OTPs, UPI IDs, card numbers, or raw session cookies into chats or repos.</li><li>☐ Respect site protections — pause cleanly on CAPTCHAs and anti-bot gates; complete login manually in the visible browser pane.</li><li>☐ Verify live right before paying — peak holiday seats can flip from AVL 13 to RLWL 13 in under an hour.</li><li>☐ Check exact stations/stops &amp; transfers — verify boarding station, satellite/bypass drop distance, and halt buffers (warn if &lt;= 5 min on same train or &lt; 60 min across trains).</li><li>☐ Confirm refund &amp; baggage rules — uncheck paid add-ons you don't need and review cancellation cutoffs before hitting Pay.</li><li>☐ Share the kit cleanly — distribute this guide and the .agents/plugins/universal-ticket-agent/ folder; never commit personal .env files or local machine paths.</li></ul>
+<div class='callout callout-tip'><div class='callout-title'>Quick Link: Managing Antigravity Official Docs</div><div>For the latest Antigravity releases, CLI reference, hooks, and MCP server options, browse https://antigravity.google/llms.txt (append .md to any docs page URL to read its clean Markdown mirror).</div></div>
+</section>
+</body></html>

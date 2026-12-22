@@ -1,0 +1,26 @@
+# Secrets, cookies, and session captures
+.env
+.env.*
+*cookie*
+*cookies*
+*.har
+*.session
+*.pem
+*.key
+secrets/
+
+# Local OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/settings.json
+
+# Python / Node artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+*.log

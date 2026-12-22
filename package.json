@@ -1,0 +1,33 @@
+{
+  "name": "universal-ticket-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-dependency open-source multi-agent ticket search, live verification, split-route arbitrage, and OWASP LLM01 safety plugin for AI agent tools.",
+  "bin": {
+    "universal-ticket-agent": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    ".agents/",
+    "schemas/",
+    "scripts/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "NON_TECH_QUICKSTART.md",
+    "SETUP_GUIDE.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai-agent",
+    "browser-agent",
+    "ticket-search",
+    "split-route",
+    "skills",
+    "plugins",
+    "owasp-llm01"
+  ]
+}
