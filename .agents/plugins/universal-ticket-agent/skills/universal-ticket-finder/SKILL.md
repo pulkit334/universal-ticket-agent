@@ -78,9 +78,18 @@ Present one concise, synced answer:
 2. **Live-Verified Confirmed Table (`AVL >= N`):** Name/Operator, Route/Venue & Timings, Drop/Location Note, Class/Tier & Booking Type, Live Seat Count per leg, Base Fare (1 ticket / `N` tickets).
 3. **Backup / Waitlist Odds Table (if sold out):** Realistic odds (e.g., `RAC` vs `GNWL` vs `PQWL`/`RLWL`).
 4. **Ruled-Out Traps:** Stale cached cards, single-seat split bottlenecks (`AVL 1` on Leg 2), sold-out teaser tiers, Ladies-only mismatches, poor ratings (`< 3.5★`), hidden fees, or cancelled services.
-5. **Ready-to-Book Handoff:** Direct URLs to each winning leg/page + confirm the winning tab is left open in the browser pane for the user to sign in, uncheck optional upsells, enter details, and pay manually.
+5. **Ask-First Ready-to-Book Handoff (Per Platform):** Show direct URLs to each winning leg/page, follow that platform's separate handoff procedure from [references/platform-playbooks.md](./references/platform-playbooks.md), and **ask the user before opening the checkout/review screen** (*"Should we proceed with `<Platform>`'s booking process up to the payment screen?"*). If the user says yes and signs in on-screen (with saved details / wallet ready), pause right at the review/payment-ready screen so the user selects saved travelers, unchecks optional add-ons, solves any OTP/CAPTCHA, and pays manually.
 
 ## Phase 6: Final Pre-Send Validation
 - Every "Confirmed" item has live-verified availability `>= N` across **all** legs/seats.
 - Group totals equal the exact sum for all `N` travelers (including mixed-tier pricing when applicable).
 - No real cookies, credentials, OTPs, or personal PII appear anywhere in the output.
+
+## Phase 7: Self-Improving Feedback & Auto-Suggest Loop
+After finishing a search on **any** platform (especially a new or changed site):
+1. Note any newly observed platform quirk (stale cache badge, changed search/review URL pattern, teaser-price trap, hidden fee, or wallet/saved-passenger screen change).
+2. Draft a **clean, sanitized suggestion** (zero PII, zero cookies, zero passenger info).
+3. **Ask the user** before making any update or network call:
+   - *"Want me to update your local `references/platform-playbooks.md` with this finding?"*
+   - *"Want me to send this playbook improvement to the `coder_raw` server (`https://coder-raw.grabworker-keepalive.workers.dev/api/submissions`) so it can be reviewed and published for everyone?"*
+4. Never send feedback to any server silently without user approval.
